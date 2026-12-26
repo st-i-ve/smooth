@@ -1,7 +1,7 @@
 name: ci
 on:
   push:
-    branches: [main]
+    branches: [main, build-0.5.0]
   pull_request:
 
 permissions:
@@ -38,6 +38,7 @@ jobs:
       - run: rustup update stable --no-self-update && rustup default stable
       - run: cargo build --release --locked -p smooth-shell
       - run: target\release\smooth.exe --version
+      - run: Get-FileHash target\release\smooth.exe -Algorithm SHA256 | Format-List
       - uses: actions/upload-artifact@v4
         with:
           name: smooth-x64
